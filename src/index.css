@@ -5,9 +5,8 @@
 } */
 
 
-@import "tailwindcss";
+/* @import "tailwindcss";
 @theme {
-  /* --color-primary: #39D25F; */
   --color-primary: #4A4DFA;
 }
 
@@ -26,11 +25,70 @@ body{
 }
 
 
-/* Add to your global CSS file (e.g., index.css or App.css) */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.animate-spin {
+  animation: spin 1s linear infinite;
+} */
+
+
+
+/* 
+updated code for dark mode */
+
+
+
+@import "tailwindcss";
+
+/* ─── Tell Tailwind v4: "dark" = class-based, not system preference ─── */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Design tokens (light mode = defaults) ─── */
+@theme {
+  --color-primary: #4A4DFA;
+
+  /* Neutral roles — these are what components will use */
+  --color-background: #F2F4F7;      /* page bg */
+  --color-surface: #ffffff;          /* cards, navbar, panels */
+  --color-surface-muted: #F9FAFB;    /* hover states, subtle panels */
+  --color-text: #111827;             /* primary text */
+  --color-text-muted: #6B7280;       /* secondary text, icons */
+  --color-border: #E5E7EB;           /* borders, dividers */
+}
+
+/* ─── Dark mode: re-map the SAME variables ─── */
+.dark {
+  --color-background: #0F172A;
+  --color-surface: #1E293B;
+  --color-surface-muted: #273549;
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-border: #334155;
+}
+
+/* Native controls (scrollbars, date pickers) follow theme */
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.over-hidden {
+  overflow: hidden !important;
+}
+
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
 .animate-spin {
   animation: spin 1s linear infinite;
 }
-/* You were handling Image hidden property Ali */
